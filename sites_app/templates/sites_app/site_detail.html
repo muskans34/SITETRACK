@@ -1,0 +1,30 @@
+{% extends 'sites_app/base.html' %}
+
+{% block content %}
+<h2>{{ site.name }}</h2>
+<p class="text-muted">{{ site.client_name }} · {{ site.location }}</p>
+
+<div class="row mb-4">
+  <div class="col"><div class="card p-3">Budget<h4>₹{{ site.budget }}</h4></div></div>
+  <div class="col"><div class="card p-3">Spent<h4>₹{{ total_spent }}</h4></div></div>
+  <div class="col"><div class="card p-3">Remaining<h4>₹{{ remaining }}</h4></div></div>
+</div>
+<a href="{% url 'add_expense' site.pk %}" class="btn btn-primary mb-3">Add expense</a>
+<h5>Expenses</h5>
+<table class="table">
+  <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th></tr></thead>
+  <tbody>
+    {% for e in expenses %}
+    <tr>
+      <td>{{ e.date }}</td>
+      <td>{{ e.get_category_display }}</td>
+      <td>{{ e.description }}</td>
+      <td>₹{{ e.amount }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No expenses yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a href="{% url 'site_list' %}">← Back to sites</a>
+{% endblock %}

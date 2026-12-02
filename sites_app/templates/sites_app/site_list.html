@@ -1,0 +1,23 @@
+{% extends "sites_app/base.html" %}
+
+{%block content%}
+
+<h2>Sites</h2>
+<table class="table table-hover">
+  <thead>
+    <tr><th>Name</th><th>Client</th><th>Budget</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    {% for site in sites %}
+    <tr>
+      <td><a href="{% url 'site_detail' site.pk %}">{{ site.name }}</a></td>
+      <td>{{ site.client_name }}</td>
+      <td>₹{{ site.budget }}</td>
+      <td>{{ site.get_status_display }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No sites yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

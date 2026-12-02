@@ -1,0 +1,8 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('',views.site_list,name='site_list'),
+    path('sites/<int:pk>/',views.site_detail,name='site_detail'),
+    path('sites/<int:pk>/expenses/add/', views.add_expense, name='add_expense'),
+]

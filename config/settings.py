@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'sites_app',
+    'labour',
 ]
 
 MIDDLEWARE = [

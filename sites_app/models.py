@@ -26,7 +26,7 @@ class Expense(models.Model):
         ('other','OTHER'),
     ]
 
-    site = models.ForeignKey(Site, on_delete=models.CASCADE, related_name='expense')
+    site = models.ForeignKey(Site, on_delete=models.CASCADE, related_name='expenses')
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES)
     description = models.CharField(max_length=200)
     amount = models.DecimalField(max_digits=10, decimal_places=2)

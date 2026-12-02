@@ -12,11 +12,15 @@ def site_list(request):
 @login_required
 def site_detail(request, pk):
     site = get_object_or_404(Site, pk=pk)
-    expenses = site.expense.order_by('-date')
-    total_spent = expenses.aggregate(total=Sum('amount'))['total'] or 0
+    expenses = site.expenses.order_by('-date')
+    expense_total = expenses.aggregate(total=Sum('amount'))['total'] or 0
+    labour_cost = sum(a.wage for a in site.attendances.select_related('worker'))
+    total_spent = expense_total + labour_cost
     context = {
         'site': site,
         'expenses': expenses,
+        'expense_total': expense_total,
+        'labour_cost': labour_cost,
         'total_spent': total_spent,
         'remaining': site.budget - total_spent,
     }

@@ -34,6 +34,30 @@
   class="btn btn-outline-primary mb-3"
   >Mark attendance</a
 >
+<h5>Labour summary</h5>
+<table class="table mb-4">
+  <thead>
+    <tr>
+      <th>Worker</th>
+      <th>Days worked</th>
+      <th>Earned</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in labour_summary %}
+    <tr>
+      <td>{{ row.worker.name }}</td>
+      <td>{{ row.days|floatformat:"-1" }}</td>
+      <td>₹{{ row.earned|floatformat:2 }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="3">No attendance recorded yet.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
 <h5>Expenses</h5>
 <table class="table">
   <thead>

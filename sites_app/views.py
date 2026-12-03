@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Sum
 from .models import Site
 from .forms import ExpenseForm
+from decimal import Decimal
 
 @login_required
 def site_list(request):
@@ -14,13 +15,27 @@ def site_detail(request, pk):
     site = get_object_or_404(Site, pk=pk)
     expenses = site.expenses.order_by('-date')
     expense_total = expenses.aggregate(total=Sum('amount'))['total'] or 0
-    labour_cost = sum(a.wage for a in site.attendances.select_related('worker'))
+
+    attendances = list(site.attendances.select_related('worker'))
+    labour_cost = sum(a.wage for a in attendances)
+
+    summary = {}
+    for a in attendances:
+        row = summary.setdefault(
+            a.worker_id,
+            {'worker': a.worker, 'days': Decimal('0'), 'earned': Decimal('0')},
+        )
+        row['days'] += a.WAGE_FACTOR[a.status]
+        row['earned'] += a.wage
+    labour_summary = sorted(summary.values(), key=lambda r: r['earned'], reverse=True)
+
     total_spent = expense_total + labour_cost
     context = {
         'site': site,
         'expenses': expenses,
         'expense_total': expense_total,
         'labour_cost': labour_cost,
+        'labour_summary': labour_summary,
         'total_spent': total_spent,
         'remaining': site.budget - total_spent,
     }

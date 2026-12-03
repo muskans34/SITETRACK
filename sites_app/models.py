@@ -1,4 +1,5 @@
 from django.db import models
+from decimal import Decimal 
 
 class Site(models.Model):
     STATUS_CHOICES = [
@@ -17,6 +18,44 @@ class Site(models.Model):
 
     def __str__(self):
         return self.name
+    
+    @property
+    def expense_total(self):
+        return sum((e.amount for e in self.expenses.all()), Decimal('0'))
+
+    @property
+    def labour_cost(self):
+        return sum((a.wage for a in self.attendances.all()), Decimal('0'))
+
+    @property
+    def materials_cost(self):
+        return sum((p.total for p in self.purchases.all()), Decimal('0'))
+
+    @property
+    def materials_due(self):
+        return sum((p.due for p in self.purchases.all()), Decimal('0'))
+
+    @property
+    def total_spent(self):
+        return self.expense_total + self.labour_cost + self.materials_cost
+
+    @property
+    def received(self):
+        return sum((p.amount for p in self.payments.all()), Decimal('0'))
+
+    @property
+    def budget_used_percent(self):
+        if not self.budget:
+            return 0
+        return min(int(self.total_spent / self.budget * 100), 100)
+
+    @property
+    def budget_status(self):
+        if self.total_spent > self.budget:
+            return 'over'
+        if self.total_spent >= self.budget * Decimal('0.9'):
+            return 'near'
+        return 'ok'
     
 class Expense(models.Model):
     CATEGORY_CHOICES = [

@@ -14,7 +14,8 @@
         {% if messages %} {% for message in messages %}
         <div class="alert alert-success">{{ message }}</div>
         {% endfor %} {% endif %}
-        <a class="navbar-brand" href="{% url 'site_list' %}">SiteTrack</a>
+        <a class="navbar-brand" href="{% url 'dashboard' %}">SiteTrack</a>
+        <a href="{% url 'site_list' %}" class="text-light text-decoration-none ms-4">Sites</a>
         {% if user.is_authenticated %}
         <a href="{% url 'supplier_dues' %}" class="text-light text-decoration-none me-auto ms-4">Supplier dues</a>
         <form

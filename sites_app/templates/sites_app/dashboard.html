@@ -1,0 +1,59 @@
+{% extends 'sites_app/base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row mb-4">
+  <div class="col"><div class="card p-3">Active sites<h4>{{ active_count }}</h4></div></div>
+  <div class="col"><div class="card p-3">Received<h4>₹{{ total_received|floatformat:2 }}</h4></div></div>
+  <div class="col"><div class="card p-3">Spent<h4>₹{{ total_spent|floatformat:2 }}</h4></div></div>
+  <div class="col"><div class="card p-3">Supplier dues<h4 class="text-danger">₹{{ total_due|floatformat:2 }}</h4></div></div>
+</div>
+
+<div class="row">
+  <div class="col-md-4 mb-4">
+    <h5>Where the money goes</h5>
+    <canvas id="costChart"></canvas>
+  </div>
+  <div class="col-md-8">
+    <h5>Sites: budget used</h5>
+    <table class="table align-middle">
+      <thead><tr><th>Site</th><th style="width:35%">Budget used</th><th>Spent</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for s in sites %}
+        <tr>
+          <td><a href="{% url 'site_detail' s.pk %}">{{ s.name }}</a></td>
+          <td>
+            <div class="progress" style="height:8px">
+              <div class="progress-bar {% if s.budget_status == 'over' %}bg-danger{% elif s.budget_status == 'near' %}bg-warning{% else %}bg-success{% endif %}"
+                   style="width: {{ s.budget_used_percent }}%"></div>
+            </div>
+          </td>
+          <td>₹{{ s.total_spent|floatformat:2 }}</td>
+          <td>
+            {% if s.budget_status == 'over' %}<span class="badge text-bg-danger">Over budget</span>
+            {% elif s.budget_status == 'near' %}<span class="badge text-bg-warning">Near limit</span>
+            {% else %}<span class="badge text-bg-success">On track</span>{% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No sites yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{{ cost_data|json_script:"cost-data" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const costData = JSON.parse(document.getElementById('cost-data').textContent);
+  new Chart(document.getElementById('costChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Labour', 'Materials', 'Other expenses'],
+      datasets: [{ data: costData }],
+    },
+  });
+</script>
+{% endblock %}

@@ -84,3 +84,25 @@ def add_payment(request, pk):
     else:
         form = PaymentForm()
     return render(request, 'sites_app/payment_form.html', {'form': form, 'site': site})
+
+
+@login_required
+def dashboard(request):
+    sites = list(
+        Site.objects.prefetch_related(
+            'expenses', 'attendances__worker', 'purchases', 'payments'
+        )
+    )
+    labour = sum((s.labour_cost for s in sites), Decimal('0'))
+    materials = sum((s.materials_cost for s in sites), Decimal('0'))
+    other = sum((s.expense_total for s in sites), Decimal('0'))
+
+    context = {
+        'sites': sites,
+        'active_count': sum(1 for s in sites if s.status == 'active'),
+        'total_received': sum((s.received for s in sites), Decimal('0')),
+        'total_spent': labour + materials + other,
+        'total_due': sum((s.materials_due for s in sites), Decimal('0')),
+        'cost_data': [float(labour), float(materials), float(other)],
+    }
+    return render(request, 'sites_app/dashboard.html', context)

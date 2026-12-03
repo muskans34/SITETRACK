@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'sites_app',
     'labour',
+    'materials',
 ]
 
 MIDDLEWARE = [

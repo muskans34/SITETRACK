@@ -29,13 +29,20 @@ def site_detail(request, pk):
         row['earned'] += a.wage
     labour_summary = sorted(summary.values(), key=lambda r: r['earned'], reverse=True)
 
-    total_spent = expense_total + labour_cost
+    purchases = list(site.purchases.select_related('supplier').order_by('-date'))
+    materials_cost = sum(p.total for p in purchases)
+    materials_due = sum(p.due for p in purchases)
+
+    total_spent = expense_total + labour_cost + materials_cost
     context = {
         'site': site,
         'expenses': expenses,
         'expense_total': expense_total,
         'labour_cost': labour_cost,
         'labour_summary': labour_summary,
+        'purchases': purchases,
+        'materials_cost': materials_cost,
+        'materials_due': materials_due,
         'total_spent': total_spent,
         'remaining': site.budget - total_spent,
     }

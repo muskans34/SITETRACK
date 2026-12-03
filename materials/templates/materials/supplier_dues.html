@@ -1,0 +1,24 @@
+{% extends 'sites_app/base.html' %}
+
+{% block content %}
+<h2>Supplier dues</h2>
+<table class="table">
+  <thead><tr><th>Supplier</th><th>Phone</th><th>Purchased</th><th>Paid</th><th>Due</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.supplier.name }}</td>
+      <td>{{ r.supplier.phone }}</td>
+      <td>₹{{ r.total|floatformat:2 }}</td>
+      <td>₹{{ r.paid|floatformat:2 }}</td>
+      <td>₹{{ r.due|floatformat:2 }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No purchases yet.</td></tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr><th colspan="4">Total due</th><th>₹{{ grand_due|floatformat:2 }}</th></tr>
+  </tfoot>
+</table>
+{% endblock %}

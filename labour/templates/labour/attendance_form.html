@@ -1,0 +1,37 @@
+{% extends 'sites_app/base.html' %}
+
+{% block content %}
+<h2>Attendance: {{ site.name }}</h2>
+
+<form method="get" class="d-flex gap-2 mb-3 col-md-4">
+  <input type="date" name="date" value="{{ selected_date|date:'Y-m-d' }}" class="form-control">
+  <button type="submit" class="btn btn-outline-secondary">Go</button>
+</form>
+
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="date" value="{{ selected_date|date:'Y-m-d' }}">
+  <table class="table align-middle">
+    <thead><tr><th>Worker</th><th>Daily wage</th><th style="width:200px">Status</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.worker.name }}</td>
+        <td>₹{{ row.worker.daily_wage|floatformat:2 }}</td>
+        <td>
+          <select name="status_{{ row.worker.pk }}" class="form-select">
+            {% for value, label in status_choices %}
+            <option value="{{ value }}" {% if value == row.status %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="3">No active workers yet. Add some in the admin.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <button type="submit" class="btn btn-primary">Save attendance</button>
+  <a href="{% url 'site_detail' site.pk %}" class="btn btn-link">Back to site</a>
+</form>
+{% endblock %}

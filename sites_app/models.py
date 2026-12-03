@@ -32,6 +32,23 @@ class Expense(models.Model):
     amount = models.DecimalField(max_digits=10, decimal_places=2)
     date = models.DateField()
 
+class Payment(models.Model):
+    MODE_CHOICES = [
+        ('cash', 'Cash'),
+        ('upi', 'UPI'),
+        ('bank', 'Bank transfer'),
+        ('cheque', 'Cheque'),
+    ]
+        
+    site = models.ForeignKey(Site, on_delete=models.CASCADE, related_name='payments')
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    date = models.DateField()
+    mode = models.CharField(max_length=10, choices=MODE_CHOICES, default='cash')
+    note = models.CharField(max_length=200, blank=True)  
+
+    class Meta:
+        ordering = ['-date']
+
     def __str__(self):
         return f"{self.site.name} - {self.description}"
 

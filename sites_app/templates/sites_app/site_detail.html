@@ -22,6 +22,12 @@
     </div>
   </div>
 </div>
+<div class="row mb-4">
+  <div class="col"><div class="card p-3">Contract value<h4>₹{{ site.contract_value|floatformat:2 }}</h4></div></div>
+  <div class="col"><div class="card p-3">Received<h4>₹{{ received|floatformat:2 }}</h4></div></div>
+  <div class="col"><div class="card p-3">Client owes<h4>₹{{ client_owes|floatformat:2 }}</h4></div></div>
+  <div class="col"><div class="card p-3">Margin so far<h4>₹{{ margin|floatformat:2 }}</h4></div></div>
+</div>
 <p class="mt-3 text-muted">
   <strong>Labour:</strong> ₹{{ labour_cost|default:0|floatformat:2 }} |
   <strong>Materials:</strong> ₹{{ materials_cost|default:0|floatformat:2 }} (due ₹{{ materials_due|default:0|floatformat:2 }}) |
@@ -36,7 +42,7 @@
   >Mark attendance</a
 >
 <a href="{% url 'add_purchase' site.pk %}" class="btn btn-outline-primary mb-3">Add purchase</a>
-
+<a href="{% url 'add_payment' site.pk %}" class="btn btn-success mb-3">Record payment</a>
 <h5>Labour summary</h5>
 <table class="table mb-4">
   <thead>
@@ -57,6 +63,22 @@
     <tr>
       <td colspan="3">No attendance recorded yet.</td>
     </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<h5>Payments received</h5>
+<table class="table mb-4">
+  <thead><tr><th>Date</th><th>Mode</th><th>Note</th><th>Amount</th></tr></thead>
+  <tbody>
+    {% for p in payments %}
+    <tr>
+      <td>{{ p.date }}</td>
+      <td>{{ p.get_mode_display }}</td>
+      <td>{{ p.note }}</td>
+      <td>₹{{ p.amount|floatformat:2 }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No payments recorded yet.</td></tr>
     {% endfor %}
   </tbody>
 </table>

@@ -130,3 +130,4 @@ LOGIN_REDIRECT_URL = 'dashboard'
 LOGOUT_REDIRECT_URL = 'login'
 
 COMPANY_NAME = config('COMPANY_NAME', default='Your Company Name')
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True

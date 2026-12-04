@@ -57,7 +57,8 @@ def add_expense(request, pk):
             return redirect('site_detail', pk=site.pk)
     else:
         form = ExpenseForm()
-    return add_for_site(request, pk, ExpenseForm, 'Add expense')
+    return add_for_site(request, pk, ExpenseForm, 'Add expense', 'expenses')
+    
 
 @login_required
 def add_payment(request, pk):
@@ -71,7 +72,8 @@ def add_payment(request, pk):
             return redirect('site_detail', pk=site.pk)
     else:
         form = PaymentForm()
-    return add_for_site(request, pk, PaymentForm, 'Record payment')
+    return add_for_site(request, pk, PaymentForm, 'Record payment', 'payments')
+    
 
 
 @login_required
@@ -108,7 +110,7 @@ def add_invoice(request, pk):
             return redirect('site_detail', pk=site.pk)
     else:
         form = InvoiceForm()
-    return add_for_site(request, pk, InvoiceForm, 'Create invoice')
+    return add_for_site(request, pk, InvoiceForm, 'Create invoice', 'invoices')
 
 @login_required
 def invoice_pdf(request, pk):

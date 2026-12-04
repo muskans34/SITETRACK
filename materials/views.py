@@ -20,7 +20,7 @@ def add_purchase(request, site_pk):
             return redirect('site_detail', pk=site.pk)
     else:
         form = PurchaseForm()
-    return add_for_site(request, site_pk, PurchaseForm, 'Add purchase')
+    return add_for_site(request, site_pk, PurchaseForm, 'Add purchase', 'materials')
 
 
 @login_required

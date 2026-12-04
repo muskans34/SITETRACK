@@ -134,3 +134,5 @@ COMPANY_NAME = config('COMPANY_NAME', default='Your Company Name')
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 
 MESSAGE_TAGS = {message_constants.ERROR: 'danger'}
+
+STATICFILES_DIRS = [BASE_DIR / 'static']

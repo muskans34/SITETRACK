@@ -1,5 +1,6 @@
 from django import forms
 from .models import Expense, Payment, Invoice
+from django.contrib.auth.forms import AuthenticationForm
 
 
 class BootstrapFormMixin:
@@ -40,3 +41,6 @@ class InvoiceForm(BootstrapFormMixin, forms.ModelForm):
         model = Invoice
         fields = ['date', 'description', 'amount']
         widgets = {'date': forms.DateInput(attrs={'type': 'date'})}
+
+class LoginForm(BootstrapFormMixin, AuthenticationForm):
+    pass

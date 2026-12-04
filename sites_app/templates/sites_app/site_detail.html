@@ -1,163 +1,144 @@
-{% extends 'sites_app/base.html' %} {% block content %}
-<h2>{{ site.name }}</h2>
-<p class="text-muted">{{ site.client_name }} · {{ site.location }}</p>
+{% extends 'sites_app/base.html' %}
 
-<div class="row mb-4">
-  <div class="col">
-    <div class="card p-3">
-      Budget
-      <h4>₹{{ site.budget }}</h4>
-    </div>
-  </div>
-  <div class="col">
-    <div class="card p-3">
-      Spent
-      <h4>₹{{ site.total_spent|floatformat:2 }}</h4>
-    </div>
-  </div>
-  <div class="col">
-    <div class="card p-3">
-      Remaining
-      <h4>₹{{ remaining|floatformat:2 }}</h4>
-    </div>
-  </div>
-</div>
-<div class="row mb-4">
-  <div class="col"><div class="card p-3">Contract value<h4>₹{{ site.contract_value|floatformat:2 }}</h4></div></div>
-  <div class="col"><div class="card p-3">Received<h4>₹{{ site.received|floatformat:2 }}</h4></div></div>
-  <div class="col"><div class="card p-3">Client owes<h4>₹{{ client_owes|floatformat:2 }}</h4></div></div>
-  <div class="col"><div class="card p-3">Margin so far<h4>₹{{ margin|floatformat:2 }}</h4></div></div>
-</div>
-<p class="mt-3 text-muted">
-  <strong>Labour:</strong> ₹{{ site.labour_cost|default:0|floatformat:2 }} |
-  <strong>Materials:</strong> ₹{{ site.materials_cost|default:0|floatformat:2 }} (due ₹{{ materials_due|default:0|floatformat:2 }}) |
-  <strong>Other expenses:</strong> ₹{{ site.expense_total|default:0|floatformat:2 }}
-</p>
-<a href="{% url 'add_expense' site.pk %}" class="btn btn-primary mb-3"
-  >Add expense</a
->
-<a
-  href="{% url 'mark_attendance' site.pk %}"
-  class="btn btn-outline-primary mb-3"
-  >Mark attendance</a
->
-<a href="{% url 'add_purchase' site.pk %}" class="btn btn-outline-primary mb-3">Add purchase</a>
-<a href="{% url 'add_payment' site.pk %}" class="btn btn-success mb-3">Record payment</a>
-<a href="{% url 'add_invoice' site.pk %}" class="btn btn-outline-success mb-3">Create invoice</a>
-<h5>Labour summary</h5>
-<table class="table mb-4">
-  <thead>
-    <tr>
-      <th>Worker</th>
-      <th>Days worked</th>
-      <th>Earned</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for row in labour_summary %}
-    <tr>
-      <td>{{ row.worker.name }}</td>
-      <td>{{ row.days|floatformat:"-1" }}</td>
-      <td>₹{{ row.earned|floatformat:2 }}</td>
-    </tr>
-    {% empty %}
-    <tr>
-      <td colspan="3">No attendance recorded yet.</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
-<h5>Payments received</h5>
-<table class="table mb-4">
-  <thead><tr><th>Date</th><th>Mode</th><th>Note</th><th>Amount</th></tr></thead>
-  <tbody>
-    {% for p in payments %}
-    <tr>
-      <td>{{ p.date }}</td>
-      <td>{{ p.get_mode_display }}</td>
-      <td>{{ p.note }}</td>
-      <td>₹{{ p.amount|floatformat:2 }}</td>
-    </tr>
-    {% empty %}
-    <tr><td colspan="4">No payments recorded yet.</td></tr>
-    {% endfor %}
-  </tbody>
-</table>
-<h5>Invoices</h5>
-<table class="table mb-4">
-  <thead><tr><th>No.</th><th>Date</th><th>Description</th><th>Amount</th><th></th></tr></thead>
-  <tbody>
-    {% for inv in invoices %}
-    <tr>
-      <td>{{ inv.number }}</td>
-      <td>{{ inv.date }}</td>
-      <td>{{ inv.description }}</td>
-      <td>₹{{ inv.amount|floatformat:2 }}</td>
-      <td><a href="{% url 'invoice_pdf' inv.pk %}" target="_blank">PDF</a></td>
-    </tr>
-    {% empty %}
-    <tr><td colspan="5">No invoices yet.</td></tr>
-    {% endfor %}
-  </tbody>
-</table>
-<h5>Materials</h5>
-<table class="table mb-4">
-  <thead>
-    <tr>
-      <th>Date</th>
-      <th>Supplier</th>
-      <th>Item</th>
-      <th>Qty</th>
-      <th>Rate</th>
-      <th>Total</th>
-      <th>Paid</th>
-      <th>Due</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for p in purchases %}
-    <tr>
-      <td>{{ p.date }}</td>
-      <td>{{ p.supplier.name }}</td>
-      <td>{{ p.item }}</td>
-      <td>{{ p.quantity|floatformat:"-2" }} {{ p.get_unit_display }}</td>
-      <td>₹{{ p.rate|floatformat:2 }}</td>
-      <td>₹{{ p.total|floatformat:2 }}</td>
-      <td>₹{{ p.amount_paid|floatformat:2 }}</td>
-      <td>₹{{ p.due|floatformat:2 }}</td>
-    </tr>
-    {% empty %}
-    <tr>
-      <td colspan="8">No material purchases yet.</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+{% block title %}{{ site.name }} · SiteTrack{% endblock %}
 
-<h5>Expenses</h5>
-<table class="table">
-  <thead>
-    <tr>
-      <th>Date</th>
-      <th>Category</th>
-      <th>Description</th>
-      <th>Amount</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for e in expenses %}
-    <tr>
-      <td>{{ e.date }}</td>
-      <td>{{ e.get_category_display }}</td>
-      <td>{{ e.description }}</td>
-      <td>₹{{ e.amount }}</td>
-    </tr>
-    {% empty %}
-    <tr>
-      <td colspan="4">No expenses yet.</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
-<a href="{% url 'site_list' %}">← Back to sites</a>
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <h2 class="mb-0">{{ site.name }}</h2>
+    <div class="text-muted"><i class="bi bi-person me-1"></i>{{ site.client_name }}{% if site.location %} · <i class="bi bi-geo-alt me-1"></i>{{ site.location }}{% endif %}</div>
+  </div>
+  {% if site.budget_status == 'over' %}<span class="badge text-bg-danger">Over budget</span>
+  {% elif site.budget_status == 'near' %}<span class="badge text-bg-warning">Near limit</span>
+  {% else %}<span class="badge text-bg-success">On track</span>{% endif %}
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3"><div class="card p-3"><div class="stat-label">Contract value</div><div class="stat-value">₹{{ site.contract_value|floatformat:2 }}</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card p-3"><div class="stat-label">Received</div><div class="stat-value text-success">₹{{ site.received|floatformat:2 }}</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card p-3"><div class="stat-label">Spent</div><div class="stat-value">₹{{ site.total_spent|floatformat:2 }}</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card p-3"><div class="stat-label">Client owes</div><div class="stat-value text-warning">₹{{ client_owes|floatformat:2 }}</div></div></div>
+</div>
+
+<div class="d-flex justify-content-between small text-muted mb-1">
+  <span>Budget ₹{{ site.budget|floatformat:2 }}</span><span>{{ site.budget_used_percent }}% used</span>
+</div>
+<div class="progress mb-4" style="height:8px">
+  <div class="progress-bar {% if site.budget_status == 'over' %}bg-danger{% elif site.budget_status == 'near' %}bg-warning{% else %}bg-success{% endif %}" style="width: {{ site.budget_used_percent }}%"></div>
+</div>
+
+<ul class="nav site-tabs" role="tablist">
+  <li class="nav-item"><button class="nav-link tab-labour" data-bs-toggle="tab" data-bs-target="#labour" type="button"><i class="bi bi-people me-1"></i>Labour <span class="badge bg-primary-subtle text-primary-emphasis">{{ labour_summary|length }}</span></button></li>
+  <li class="nav-item"><button class="nav-link tab-materials active" data-bs-toggle="tab" data-bs-target="#materials" type="button"><i class="bi bi-box-seam me-1"></i>Materials <span class="badge bg-warning-subtle text-warning-emphasis">{{ purchases|length }}</span></button></li>
+  <li class="nav-item"><button class="nav-link tab-payments" data-bs-toggle="tab" data-bs-target="#payments" type="button"><i class="bi bi-cash-coin me-1"></i>Payments <span class="badge bg-success-subtle text-success-emphasis">{{ payments|length }}</span></button></li>
+  <li class="nav-item"><button class="nav-link tab-invoices" data-bs-toggle="tab" data-bs-target="#invoices" type="button"><i class="bi bi-file-earmark-text me-1"></i>Invoices <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ invoices|length }}</span></button></li>
+  <li class="nav-item"><button class="nav-link tab-expenses" data-bs-toggle="tab" data-bs-target="#expenses" type="button"><i class="bi bi-receipt me-1"></i>Expenses <span class="badge bg-danger-subtle text-danger-emphasis">{{ expenses|length }}</span></button></li>
+</ul>
+
+<div class="tab-content pt-3">
+
+  <div class="tab-pane fade" id="labour">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span class="text-muted">Labour cost: ₹{{ site.labour_cost|floatformat:2 }}</span>
+      <a href="{% url 'mark_attendance' site.pk %}" class="btn btn-primary btn-sm"><i class="bi bi-calendar-check me-1"></i>Mark attendance</a>
+    </div>
+    <div class="table-wrap"><table class="table table-hover align-middle">
+      <thead><tr><th>Worker</th><th>Days worked</th><th class="text-end">Earned</th></tr></thead>
+      <tbody>
+        {% for row in labour_summary %}
+        <tr><td>{{ row.worker.name }}</td><td>{{ row.days|floatformat:"-1" }}</td><td class="text-end">₹{{ row.earned|floatformat:2 }}</td></tr>
+        {% empty %}<tr><td colspan="3" class="text-muted">No attendance recorded yet.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="tab-pane fade show active" id="materials">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span class="text-muted">Total ₹{{ site.materials_cost|floatformat:2 }} · <span class="text-danger">Due ₹{{ site.materials_due|floatformat:2 }}</span></span>
+      <a href="{% url 'add_purchase' site.pk %}" class="btn btn-warning btn-sm"><i class="bi bi-plus-lg me-1"></i>Add purchase</a>
+    </div>
+    <div class="table-wrap table-responsive"><table class="table table-hover align-middle">
+      <thead><tr><th>Date</th><th>Supplier</th><th>Item</th><th>Qty</th><th class="text-end">Rate</th><th class="text-end">Total</th><th class="text-end">Paid</th><th class="text-end">Due</th></tr></thead>
+      <tbody>
+        {% for p in purchases %}
+        <tr>
+          <td>{{ p.date }}</td><td>{{ p.supplier.name }}</td><td>{{ p.item }}</td>
+          <td>{{ p.quantity|floatformat:"-2" }} {{ p.get_unit_display }}</td>
+          <td class="text-end">₹{{ p.rate|floatformat:2 }}</td>
+          <td class="text-end">₹{{ p.total|floatformat:2 }}</td>
+          <td class="text-end">₹{{ p.amount_paid|floatformat:2 }}</td>
+          <td class="text-end text-danger">₹{{ p.due|floatformat:2 }}</td>
+        </tr>
+        {% empty %}<tr><td colspan="8" class="text-muted">No material purchases yet.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="tab-pane fade" id="payments">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span class="text-muted">Received ₹{{ site.received|floatformat:2 }}</span>
+      <a href="{% url 'add_payment' site.pk %}" class="btn btn-success btn-sm"><i class="bi bi-plus-lg me-1"></i>Record payment</a>
+    </div>
+    <div class="table-wrap"><table class="table table-hover align-middle">
+      <thead><tr><th>Date</th><th>Mode</th><th>Note</th><th class="text-end">Amount</th></tr></thead>
+      <tbody>
+        {% for p in payments %}
+        <tr><td>{{ p.date }}</td><td>{{ p.get_mode_display }}</td><td>{{ p.note }}</td><td class="text-end text-success">₹{{ p.amount|floatformat:2 }}</td></tr>
+        {% empty %}<tr><td colspan="4" class="text-muted">No payments recorded yet.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="tab-pane fade" id="invoices">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span class="text-muted">{{ invoices|length }} invoice{{ invoices|length|pluralize }}</span>
+      <a href="{% url 'add_invoice' site.pk %}" class="btn btn-secondary btn-sm"><i class="bi bi-plus-lg me-1"></i>Create invoice</a>
+    </div>
+    <div class="table-wrap"><table class="table table-hover align-middle">
+      <thead><tr><th>No.</th><th>Date</th><th>Description</th><th class="text-end">Amount</th><th></th></tr></thead>
+      <tbody>
+        {% for inv in invoices %}
+        <tr>
+          <td>{{ inv.number }}</td><td>{{ inv.date }}</td><td>{{ inv.description }}</td>
+          <td class="text-end">₹{{ inv.amount|floatformat:2 }}</td>
+          <td class="text-end"><a href="{% url 'invoice_pdf' inv.pk %}" target="_blank"><i class="bi bi-file-earmark-arrow-down me-1"></i>PDF</a></td>
+        </tr>
+        {% empty %}<tr><td colspan="5" class="text-muted">No invoices yet.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="tab-pane fade" id="expenses">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span class="text-muted">Other expenses ₹{{ site.expense_total|floatformat:2 }}</span>
+      <a href="{% url 'add_expense' site.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-plus-lg me-1"></i>Add expense</a>
+    </div>
+    <div class="table-wrap"><table class="table table-hover align-middle">
+      <thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="text-end">Amount</th></tr></thead>
+      <tbody>
+        {% for e in expenses %}
+        <tr><td>{{ e.date }}</td><td>{{ e.get_category_display }}</td><td>{{ e.description }}</td><td class="text-end">₹{{ e.amount|floatformat:2 }}</td></tr>
+        {% empty %}<tr><td colspan="4" class="text-muted">No expenses yet.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+
+</div>
+
+<a href="{% url 'site_list' %}" class="d-inline-block mt-4"><i class="bi bi-arrow-left me-1"></i>Back to sites</a>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var hash = window.location.hash.replace('#', '');
+    if (hash) {
+      var trigger = document.querySelector('[data-bs-target="#' + hash + '"]');
+      if (trigger) { bootstrap.Tab.getOrCreateInstance(trigger).show(); }
+    }
+    document.querySelectorAll('[data-bs-toggle="tab"]').forEach(function (el) {
+      el.addEventListener('shown.bs.tab', function (e) {
+        history.replaceState(null, '', e.target.getAttribute('data-bs-target'));
+      });
+    });
+  });
+</script>
 {% endblock %}

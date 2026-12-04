@@ -1,0 +1,64 @@
+:root {
+    --brand-dark: #14233a;
+    --accent: #f59f00;
+    --page-bg: #f4f6f9;
+  }
+  
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--page-bg);
+    color: #1f2933;
+  }
+  
+  h1, h2, h3, h4, h5 {
+    font-family: 'Poppins', 'Inter', sans-serif;
+    font-weight: 600;
+  }
+  
+  /* Navbar */
+  .app-navbar { background: var(--brand-dark); }
+  .app-navbar .navbar-brand { font-family: 'Poppins', sans-serif; font-weight: 600; letter-spacing: .02em; }
+  .app-navbar .nav-link {
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: .78rem;
+    font-weight: 500;
+    padding: .9rem .9rem;
+    border-bottom: 3px solid transparent;
+  }
+  .app-navbar .nav-link:hover { border-bottom-color: rgba(255, 255, 255, .35); }
+  .app-navbar .nav-link.active { color: #fff; border-bottom-color: var(--accent); }
+  
+  /* One hover style for every button */
+  .btn {
+    font-weight: 500;
+    transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0, 0, 0, .15); }
+  .btn:active { transform: none; box-shadow: none; }
+  
+  /* Cards and tables */
+  .card { border: 0; border-radius: 12px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+  .stat-label { font-size: .8rem; color: #6b7785; text-transform: uppercase; letter-spacing: .05em; }
+  .stat-value { font-family: 'Poppins', sans-serif; font-size: 1.35rem; font-weight: 600; }
+  .table-wrap { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); overflow: hidden; }
+  .table-wrap .table { margin-bottom: 0; }
+  .table-wrap thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: #6b7785; font-weight: 500; }
+  
+  /* Site tabs */
+  .site-tabs { border-bottom: 1px solid #dde2e8; }
+  .site-tabs .nav-link { color: #5b6770; border: 0; border-bottom: 3px solid transparent; background: none; font-weight: 500; }
+  .site-tabs .nav-link:hover { border-bottom-color: #cfd6de; }
+  .site-tabs .tab-labour.active { color: #0d6efd; border-bottom-color: #0d6efd; }
+  .site-tabs .tab-materials.active { color: #b7791f; border-bottom-color: var(--accent); }
+  .site-tabs .tab-payments.active { color: #198754; border-bottom-color: #198754; }
+  .site-tabs .tab-invoices.active { color: #343a40; border-bottom-color: #6c757d; }
+  .site-tabs .tab-expenses.active { color: #dc3545; border-bottom-color: #dc3545; }
+  
+  /* Login */
+  .login-img { width: 100%; height: 440px; object-fit: cover; border-radius: 16px; }
+  
+  /* Footer */
+  .app-footer { background: var(--brand-dark); color: #aab4c0; font-size: .85rem; padding: 1.1rem 0; }
+  .app-footer a { color: #fff; text-decoration: none; }
+  .app-footer a:hover { color: var(--accent); }

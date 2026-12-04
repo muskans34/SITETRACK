@@ -95,4 +95,4 @@ def test_site_detail_shows_total_spent_when_logged_in(client, django_user_model,
     client.force_login(user)
     response = client.get(reverse('site_detail', args=[site.pk]))
     assert response.status_code == 200
-    assert response.context['total_spent'] == Decimal('500')
+    assert response.context['site'].total_spent == Decimal('500')

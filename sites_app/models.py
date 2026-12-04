@@ -106,3 +106,6 @@ class Invoice(models.Model):
 
     def __str__(self):
         return f"{self.number} - {self.site.name}"
+    
+class Meta:
+    ordering = ['-date', '-pk']

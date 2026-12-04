@@ -39,3 +39,5 @@ class MaterialPurchase(models.Model):
 
     def __str__(self):
         return f"{self.item} - {self.site.name}"
+class Meta:
+        ordering = ['-date', '-pk']

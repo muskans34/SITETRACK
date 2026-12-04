@@ -5,6 +5,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from sites_app.models import Site
 from .forms import PurchaseForm
 from .models import Supplier
+from sites_app.helpers import add_for_site
 
 
 @login_required
@@ -19,7 +20,7 @@ def add_purchase(request, site_pk):
             return redirect('site_detail', pk=site.pk)
     else:
         form = PurchaseForm()
-    return render(request, 'materials/purchase_form.html', {'form': form, 'site': site})
+    return add_for_site(request, site_pk, PurchaseForm, 'Add purchase')
 
 
 @login_required

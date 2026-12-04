@@ -12,7 +12,7 @@
   <div class="col">
     <div class="card p-3">
       Spent
-      <h4>₹{{ total_spent|floatformat:2 }}</h4>
+      <h4>₹{{ site.total_spent|floatformat:2 }}</h4>
     </div>
   </div>
   <div class="col">
@@ -24,14 +24,14 @@
 </div>
 <div class="row mb-4">
   <div class="col"><div class="card p-3">Contract value<h4>₹{{ site.contract_value|floatformat:2 }}</h4></div></div>
-  <div class="col"><div class="card p-3">Received<h4>₹{{ received|floatformat:2 }}</h4></div></div>
+  <div class="col"><div class="card p-3">Received<h4>₹{{ site.received|floatformat:2 }}</h4></div></div>
   <div class="col"><div class="card p-3">Client owes<h4>₹{{ client_owes|floatformat:2 }}</h4></div></div>
   <div class="col"><div class="card p-3">Margin so far<h4>₹{{ margin|floatformat:2 }}</h4></div></div>
 </div>
 <p class="mt-3 text-muted">
-  <strong>Labour:</strong> ₹{{ labour_cost|default:0|floatformat:2 }} |
-  <strong>Materials:</strong> ₹{{ materials_cost|default:0|floatformat:2 }} (due ₹{{ materials_due|default:0|floatformat:2 }}) |
-  <strong>Other expenses:</strong> ₹{{ expense_total|default:0|floatformat:2 }}
+  <strong>Labour:</strong> ₹{{ site.labour_cost|default:0|floatformat:2 }} |
+  <strong>Materials:</strong> ₹{{ site.materials_cost|default:0|floatformat:2 }} (due ₹{{ materials_due|default:0|floatformat:2 }}) |
+  <strong>Other expenses:</strong> ₹{{ site.expense_total|default:0|floatformat:2 }}
 </p>
 <a href="{% url 'add_expense' site.pk %}" class="btn btn-primary mb-3"
   >Add expense</a

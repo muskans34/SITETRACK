@@ -5,9 +5,9 @@
 
 <div class="row mb-4">
   <div class="col"><div class="card p-3">Active sites<h4>{{ active_count }}</h4></div></div>
-  <div class="col"><div class="card p-3">Received<h4>₹{{ total_received|floatformat:2 }}</h4></div></div>
-  <div class="col"><div class="card p-3">Spent<h4>₹{{ total_spent|floatformat:2 }}</h4></div></div>
-  <div class="col"><div class="card p-3">Supplier dues<h4 class="text-danger">₹{{ total_due|floatformat:2 }}</h4></div></div>
+  <div class="col"><div class="card p-3">Received<h4>₹{{ site.total_received|floatformat:2 }}</h4></div></div>
+  <div class="col"><div class="card p-3">Spent<h4>₹{{ site.total_spent|floatformat:2 }}</h4></div></div>
+  <div class="col"><div class="card p-3">Supplier dues<h4 class="text-danger">₹{{ site.total_due|floatformat:2 }}</h4></div></div>
 </div>
 
 <div class="row">

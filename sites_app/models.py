@@ -91,3 +91,18 @@ class Payment(models.Model):
     def __str__(self):
         return f"{self.site.name} - {self.description}"
 
+class Invoice(models.Model):
+    site = models.ForeignKey(Site, on_delete=models.CASCADE, related_name='invoices')
+    date = models.DateField()
+    description = models.CharField(max_length=200)
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+
+    class Meta:
+        ordering = ['-date', '-pk']
+
+    @property
+    def number(self):
+        return f"INV-{self.pk:04d}"
+
+    def __str__(self):
+        return f"{self.number} - {self.site.name}"

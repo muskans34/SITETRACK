@@ -1,0 +1,37 @@
+<html>
+<head>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: Helvetica; font-size: 12px; color: #222; }
+  h1 { font-size: 24px; margin: 0; }
+  h2 { font-size: 14px; margin: 0 0 4px 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+  th, td { border: 1px solid #999; padding: 6px; text-align: left; }
+  th { background-color: #eeeeee; }
+  .right { text-align: right; }
+</style>
+</head>
+<body>
+  <h2>{{ company_name }}</h2>
+  <h1>INVOICE</h1>
+  <p>
+    No: {{ invoice.number }}<br>
+    Date: {{ invoice.date|date:"d M Y" }}
+  </p>
+  <p>
+    <strong>Billed to:</strong> {{ site.client_name }}<br>
+    Site: {{ site.name }}{% if site.location %}, {{ site.location }}{% endif %}
+  </p>
+
+  <table>
+    <tr><th>Description</th><th class="right">Amount</th></tr>
+    <tr><td>{{ invoice.description }}</td><td class="right">Rs. {{ invoice.amount|floatformat:2 }}</td></tr>
+  </table>
+
+  <table>
+    <tr><td>Contract value</td><td class="right">Rs. {{ site.contract_value|floatformat:2 }}</td></tr>
+    <tr><td>Total received so far</td><td class="right">Rs. {{ received|floatformat:2 }}</td></tr>
+    <tr><th>Balance outstanding</th><th class="right">Rs. {{ balance|floatformat:2 }}</th></tr>
+  </table>
+</body>
+</html>

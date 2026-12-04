@@ -43,6 +43,7 @@
 >
 <a href="{% url 'add_purchase' site.pk %}" class="btn btn-outline-primary mb-3">Add purchase</a>
 <a href="{% url 'add_payment' site.pk %}" class="btn btn-success mb-3">Record payment</a>
+<a href="{% url 'add_invoice' site.pk %}" class="btn btn-outline-success mb-3">Create invoice</a>
 <h5>Labour summary</h5>
 <table class="table mb-4">
   <thead>
@@ -82,7 +83,23 @@
     {% endfor %}
   </tbody>
 </table>
-
+<h5>Invoices</h5>
+<table class="table mb-4">
+  <thead><tr><th>No.</th><th>Date</th><th>Description</th><th>Amount</th><th></th></tr></thead>
+  <tbody>
+    {% for inv in invoices %}
+    <tr>
+      <td>{{ inv.number }}</td>
+      <td>{{ inv.date }}</td>
+      <td>{{ inv.description }}</td>
+      <td>₹{{ inv.amount|floatformat:2 }}</td>
+      <td><a href="{% url 'invoice_pdf' inv.pk %}" target="_blank">PDF</a></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No invoices yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
 <h5>Materials</h5>
 <table class="table mb-4">
   <thead>

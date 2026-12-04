@@ -4,6 +4,12 @@ from django.db.models import Sum
 from .models import Site
 from .forms import ExpenseForm,PaymentForm
 from decimal import Decimal
+from django.conf import settings
+from django.http import HttpResponse
+from django.template.loader import get_template
+from xhtml2pdf import pisa
+from .forms import ExpenseForm, PaymentForm, InvoiceForm
+from .models import Site, Invoice
 
 @login_required
 def site_list(request):
@@ -53,6 +59,7 @@ def site_detail(request, pk):
         'received': received,
         'client_owes': client_owes,
         'margin': margin,
+        'invoices': site.invoices.all(),
         
     }
     return render(request, 'sites_app/site_detail.html', context)
@@ -106,3 +113,38 @@ def dashboard(request):
         'cost_data': [float(labour), float(materials), float(other)],
     }
     return render(request, 'sites_app/dashboard.html', context)
+
+
+@login_required
+def add_invoice(request, pk):
+    site = get_object_or_404(Site, pk=pk)
+    if request.method == 'POST':
+        form = InvoiceForm(request.POST)
+        if form.is_valid():
+            invoice = form.save(commit=False)
+            invoice.site = site
+            invoice.save()
+            return redirect('site_detail', pk=site.pk)
+    else:
+        form = InvoiceForm()
+    return render(request, 'sites_app/invoice_form.html', {'form': form, 'site': site})
+
+
+@login_required
+def invoice_pdf(request, pk):
+    invoice = get_object_or_404(Invoice.objects.select_related('site'), pk=pk)
+    site = invoice.site
+    received = site.received
+    html = get_template('sites_app/invoice_pdf.html').render({
+        'invoice': invoice,
+        'site': site,
+        'received': received,
+        'balance': site.contract_value - received,
+        'company_name': settings.COMPANY_NAME,
+    })
+    response = HttpResponse(content_type='application/pdf')
+    response['Content-Disposition'] = f'inline; filename="{invoice.number}.pdf"'
+    result = pisa.CreatePDF(html, dest=response)
+    if result.err:
+        return HttpResponse('Could not generate the PDF', status=500)
+    return response
